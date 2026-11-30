@@ -1,3 +1,6 @@
+# 0.0.20
+- Fixed: Thieves' Tools rolled on D&D Beyond still never reached Foundry chat for some characters, only an "Unknown save ability: Thieves' Tools" warning. D&D Beyond sends tool rolls from some sheet spots as a "save" named after the tool, which 0.0.19's fix (for "check") didn't cover. A save whose name is no ability now posts D&D Beyond's roll as "<Tool> Check", the same as an unmapped check.
+
 # 0.0.19
 - Fixed: tool checks rolled on D&D Beyond (Thieves' Tools, Herbalism Kit, any other tool) never reached Foundry chat. D&D Beyond sends them as a "check" named after the tool, which the ability check handler couldn't map to an ability or skill and dropped with a warning. Any check that is neither now posts D&D Beyond's own roll with D&D Beyond's bonus, flavored "<Tool> Check".
 

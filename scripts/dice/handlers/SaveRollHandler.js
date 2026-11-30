@@ -2,6 +2,7 @@ import { IRollHandler } from '../interfaces/IRollHandler.js';
 import { RollModePolicy } from '../RollModePolicy.js';
 import { Logger } from '../../utils/Logger.js';
 import { ABILITY_MAP } from '../DDBRollKeys.js';
+import { postUnmappedCheck } from '../UnmappedCheck.js';
 
 /**
  * Save Roll Handler
@@ -42,6 +43,12 @@ export class SaveRollHandler extends IRollHandler {
     const ddbAbility = rollData.action?.toLowerCase() || '';
     const abilityKey = this.abilityMap[ddbAbility];
     
+    // D&D Beyond sends some tool rolls (Thieves' Tools, ...) as a "save"
+    // named after the tool. A tool roll is a check: post DDB's own roll.
+    if (!abilityKey && ddbAbility.trim()) {
+      return postUnmappedCheck(this, actor, rollData);
+    }
+
     if (!abilityKey) {
       this.logger.warn(`DDB Sync | Unknown save ability: ${rollData.action}`);
       ui.notifications.warn(`Unknown save ability: ${rollData.action}`);
